@@ -26,7 +26,7 @@ jobs:
         run: |
           python build_all_v3.py
           python -c "p='CMakeLists.txt'; s=open(p).read(); open(p,'w').write(s.replace('PRODUCT_NAME', 'VST3_AUTO_MANIFEST FALSE' + chr(10) + '    PRODUCT_NAME'))"
-          python -c "p='Source/PluginProcessor.cpp'; open(p,'w').write(open(p).read().replace('setCurrentProgram(0);', ''))"
+          python -c "p='Source/PluginProcessor.cpp'; s=open(p).read().replace('setCurrentProgram(0);', ''); open(p,'w').write('#include <juce_audio_plugin_client/juce_audio_plugin_client.h>' + chr(10) + s)"
       - name: Configure CMake
         run: cmake -B build
       - name: Build SHAMAN FX v3 VST3
