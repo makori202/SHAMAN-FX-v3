@@ -22,10 +22,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate & Auto-Patch Project Files
+      - name: Generate & Patch Project Files
         run: |
           python build_all_v3.py
-          python -c "p='CMakeLists.txt'; open(p,'w').write(open(p).read().replace('FORMATS VST3', 'FORMATS VST3\n    VST3_AUTO_MANIFEST FALSE'))"
+          python -c "p='CMakeLists.txt'; open(p,'w').write(open(p).read().replace('FORMATS VST3', 'FORMATS VST3 VST3_AUTO_MANIFEST FALSE'))"
           python -c "p='Source/PluginProcessor.cpp'; open(p,'w').write(open(p).read().replace('setCurrentProgram(0);', ''))"
       - name: Configure CMake
         run: cmake -B build
