@@ -1021,6 +1021,7 @@ private:
 """
 
 FILES["Source/PluginProcessor.cpp"] = r"""#include "PluginProcessor.h"
+#include <juce_audio_formats/juce_audio_formats.h>
 #include "PluginEditor.h"
 
 ShamanWorkstationProcessor::ShamanWorkstationProcessor()
